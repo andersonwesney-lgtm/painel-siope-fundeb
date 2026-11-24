@@ -81,8 +81,14 @@ def executar(cfg: Config, saida: Path, hoje: date, construir, log=print) -> int:
         r = coleta.coletar(cfg, anos, hoje)
         total = r["gravadas"] + len(r["falhas"])
         reg["etapas"]["api"] = {"gravadas": r["gravadas"], "reaproveitadas": r["puladas"], "falhas": len(r["falhas"]),
-                                "exemplos_falha": r["falhas"][:5]}
-        if r["falhas"]:
+                                "exemplos_falha": r["falhas"][:5], "interrompida": r.get("interrompida", ""),
+                                "nao_consultadas": r.get("nao_consultadas", 0)}
+        if r.get("interrompida"):
+            # API fora do ar: não barra a execução. Seguem os dados já guardados, os recibos e o webservice TC;
+            # a validação antes de publicar continua barrando site incompleto ou com queda de entes.
+            reg["avisos"].append(f"API do SIOPE interrompida ({r['interrompida']}): {len(r['falhas'])} falha(s), "
+                                 f"{r.get('nao_consultadas', 0)} consulta(s) não feitas; usados os dados guardados")
+        elif r["falhas"]:
             msg = f"API do SIOPE: {len(r['falhas'])} de {total} consulta(s) falharam; usados os dados guardados"
             if total and len(r["falhas"]) / total > 0.25:
                 raise RuntimeError(msg + " (falhas demais: não publica)")

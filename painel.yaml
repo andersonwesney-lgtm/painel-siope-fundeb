@@ -28,6 +28,9 @@ coleta:
   # SIOPE (ente que nunca transmitiu não aparece na base do FNDE).
   usar_lista_ibge: true
   pausa_entre_consultas_s: 0.3
+  # API fora do ar ou lenta: para e segue com os dados guardados, para os recibos e o webservice TC rodarem
+  parar_apos_falhas_seguidas: 6
+  tempo_maximo_min: 120
 
 # Recibos de transmissão (página pública do SIOPE, sem captcha). Completa a base aberta,
 # que chega com atraso: consulta só os entes que faltam nela, a partir do período abaixo.

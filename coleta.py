@@ -140,7 +140,13 @@ def coletar(cfg: Config, anos: list[int], hoje: date, ufs: list[str] | None = No
     sessao = requests.Session()
     sessao.headers["User-Agent"] = "siope-painel-brasil/2.0 (acompanhamento Fundeb)"
     pausa = float(cfg.coleta.get("pausa_entre_consultas_s", 0.3))
-    resumo = {"gravadas": 0, "puladas": 0, "falhas": []}
+    # A API pode sair do ar inteira (ex.: 12 a 24/11/2026, HTTP 500 até no $metadata). Cada consulta com erro leva
+    # cerca de 1 minuto entre retentativas; sem estes limites, 594 consultas estouravam as 5h30 do GitHub Actions e
+    # os recibos e o webservice TC (que estavam no ar) nunca rodavam. Ao parar, seguem os dados já guardados.
+    parar_apos = int(cfg.coleta.get("parar_apos_falhas_seguidas", 6))
+    prazo_fim = time.monotonic() + 60 * float(cfg.coleta.get("tempo_maximo_min", 120))
+    resumo = {"gravadas": 0, "puladas": 0, "falhas": [], "interrompida": "", "nao_consultadas": 0}
+    seguidas = 0
     for ano in anos:
         for b in bimestres_encerrados(ano, hoje):
             for uf in ufs or SIGLAS:
@@ -148,12 +154,24 @@ def coletar(cfg: Config, anos: list[int], hoje: date, ufs: list[str] | None = No
                     if not precisa_coletar(cfg, ano, b, uf, recurso, hoje, forcar):
                         resumo["puladas"] += 1
                         continue
+                    if not resumo["interrompida"]:
+                        if seguidas >= parar_apos:
+                            resumo["interrompida"] = f"{seguidas} consultas seguidas falharam (API fora do ar?)"
+                        elif time.monotonic() > prazo_fim:
+                            resumo["interrompida"] = f"tempo máximo de {cfg.coleta.get('tempo_maximo_min', 120)} min"
+                        if resumo["interrompida"]:
+                            log(f"  API interrompida: {resumo['interrompida']}; seguem os dados já guardados")
+                    if resumo["interrompida"]:
+                        resumo["nao_consultadas"] += 1
+                        continue
                     try:
                         regs, url = consultar(sessao, recurso, ano, b, uf)
                     except ErroColeta as exc:
+                        seguidas += 1
                         resumo["falhas"].append(f"{ano} b{b} {uf} {recurso}: {exc}")
                         log(f"  FALHA {ano} {b}º bim. {uf} {recurso}: {exc}")
                         continue
+                    seguidas = 0
                     linhas, nomes = compactar(recurso, regs)
                     gravar_json_gz(caminho(cfg, ano, b, uf, recurso), {
                         "fonte": "api", "url": url, "ano": ano, "bimestre": b, "uf": uf,
@@ -162,7 +180,8 @@ def coletar(cfg: Config, anos: list[int], hoje: date, ufs: list[str] | None = No
                     })
                     resumo["gravadas"] += 1
                     time.sleep(pausa)
-            log(f"  {ano} {b}º bimestre: concluído")
+            if not resumo["interrompida"]:
+                log(f"  {ano} {b}º bimestre: concluído")
     if cfg.coleta.get("usar_lista_ibge", True):
         try:
             coletar_ibge(cfg, sessao)

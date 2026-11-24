@@ -122,3 +122,22 @@ def test_compactar_api():
             {"TIPO": "Estadual", "COD_MUNI": None, "NOM_MUNI": None, "COD_EXIB": "1.1", "NOM_INDI": "MDE", "VAL_INDI": "27"}]
     linhas, nomes = coleta.compactar("indicadores", regs)
     assert linhas[0] == ["M", 140005, "X", "1.2", "84.41"] and linhas[1][0] == "E" and nomes["1.2"] == "Rem"
+
+
+def test_api_fora_do_ar_para_cedo(projeto, monkeypatch):
+    """Caso real de 12 a 24/11/2026: a API do SIOPE respondia HTTP 500 a tudo e a rotina estourava as 5h30 do
+    GitHub Actions. Agora a coleta para após poucas falhas seguidas e deixa o resto para os dados guardados."""
+    cfg = config.carregar(projeto)
+    chamadas = []
+
+    def fora_do_ar(sessao, recurso, ano, b, uf):
+        chamadas.append((ano, b, uf, recurso))
+        raise coleta.ErroColeta("HTTP 500")
+
+    monkeypatch.setattr(coleta, "consultar", fora_do_ar)
+    monkeypatch.setattr(coleta, "coletar_ibge", lambda cfg, sessao: None)
+    r = coleta.coletar(cfg, [2026], HOJE)
+    limite = int(cfg.coleta.get("parar_apos_falhas_seguidas", 6))
+    assert len(chamadas) == limite and len(r["falhas"]) == limite
+    assert r["interrompida"] and r["nao_consultadas"] > 0
+    assert r["gravadas"] == 0
