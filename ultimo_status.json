@@ -1,19 +1,27 @@
 {
- "inicio": "2026-11-11T09:52:35+00:00",
- "data_referencia": "2026-11-11",
+ "inicio": "2026-11-24T20:45:02+00:00",
+ "data_referencia": "2026-11-24",
  "etapas": {
   "api": {
-   "gravadas": 594,
+   "gravadas": 0,
    "reaproveitadas": 0,
-   "falhas": 0,
-   "exemplos_falha": []
+   "falhas": 6,
+   "exemplos_falha": [
+    "2025 b1 RO indicadores: HTTP 500",
+    "2025 b1 RO dados_gerais: HTTP 500",
+    "2025 b1 AC indicadores: HTTP 500",
+    "2025 b1 AC dados_gerais: HTTP 500",
+    "2025 b1 AM indicadores: HTTP 500"
+   ],
+   "interrompida": "6 consultas seguidas falharam (API fora do ar?)",
+   "nao_consultadas": 588
   },
   "recibos": {
-   "alvos": 4868,
+   "alvos": 5597,
    "consultados": 3000,
-   "novos": 17,
-   "atualizados": 19,
-   "erros": 0,
+   "novos": 552,
+   "atualizados": 294,
+   "erros": 2,
    "periodos": [
     "2026-b4",
     "2026-b5"
@@ -22,10 +30,10 @@
    "mensagem": ""
   },
   "indicadores_tc": {
-   "alvos": 13,
-   "consultados": 13,
-   "com_dados": 13,
-   "novos": 13,
+   "alvos": 391,
+   "consultados": 391,
+   "com_dados": 391,
+   "novos": 391,
    "atualizados": 0,
    "erros": 0,
    "periodos": [
@@ -46,13 +54,15 @@
     "2026-b1": 5495,
     "2026-b2": 5452,
     "2026-b3": 5329,
-    "2026-b4": 4866,
-    "2026-b5": 2702
+    "2026-b4": 5102,
+    "2026-b5": 2715
    },
-   "gerado_em": "2026-11-11T11:45:25+00:00"
+   "gerado_em": "2026-11-24T22:00:35+00:00"
   }
  },
- "avisos": [],
- "status": "ok",
- "fim": "2026-11-11T11:45:33+00:00"
+ "avisos": [
+  "API do SIOPE interrompida (6 consultas seguidas falharam (API fora do ar?)): 6 falha(s), 588 consulta(s) não feitas; usados os dados guardados"
+ ],
+ "status": "aviso",
+ "fim": "2026-11-24T22:00:43+00:00"
 }
