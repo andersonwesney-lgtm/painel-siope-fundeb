@@ -73,6 +73,8 @@ jobs:
 
       - name: Rotina diária (API + recibos + site + validação)
         id: rotina
+        env:
+          PYTHONUNBUFFERED: "1"   # mostra o andamento no registro do GitHub Actions enquanto roda
         run: |
           set +e
           if [ "${{ inputs.forcar }}" = "true" ]; then python -m siope_brasil coletar --forcar; fi
