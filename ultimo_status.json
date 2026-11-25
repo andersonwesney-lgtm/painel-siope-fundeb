@@ -1,6 +1,6 @@
 {
- "inicio": "2026-11-24T20:45:02+00:00",
- "data_referencia": "2026-11-24",
+ "inicio": "2026-11-25T19:00:42+00:00",
+ "data_referencia": "2026-11-25",
  "etapas": {
   "api": {
    "gravadas": 0,
@@ -17,10 +17,10 @@
    "nao_consultadas": 588
   },
   "recibos": {
-   "alvos": 5597,
+   "alvos": 5564,
    "consultados": 3000,
-   "novos": 552,
-   "atualizados": 294,
+   "novos": 462,
+   "atualizados": 129,
    "erros": 2,
    "periodos": [
     "2026-b4",
@@ -30,10 +30,10 @@
    "mensagem": ""
   },
   "indicadores_tc": {
-   "alvos": 391,
-   "consultados": 391,
-   "com_dados": 391,
-   "novos": 391,
+   "alvos": 249,
+   "consultados": 249,
+   "com_dados": 249,
+   "novos": 249,
    "atualizados": 0,
    "erros": 0,
    "periodos": [
@@ -55,14 +55,14 @@
     "2026-b2": 5452,
     "2026-b3": 5329,
     "2026-b4": 5102,
-    "2026-b5": 2715
+    "2026-b5": 2858
    },
-   "gerado_em": "2026-11-24T22:00:35+00:00"
+   "gerado_em": "2026-11-25T20:13:52+00:00"
   }
  },
  "avisos": [
   "API do SIOPE interrompida (6 consultas seguidas falharam (API fora do ar?)): 6 falha(s), 588 consulta(s) não feitas; usados os dados guardados"
  ],
  "status": "aviso",
- "fim": "2026-11-24T22:00:43+00:00"
+ "fim": "2026-11-25T20:13:57+00:00"
 }
