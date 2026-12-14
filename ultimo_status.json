@@ -1,6 +1,6 @@
 {
- "inicio": "2026-12-13T00:59:07+00:00",
- "data_referencia": "2026-12-13",
+ "inicio": "2026-12-14T00:39:13+00:00",
+ "data_referencia": "2026-12-14",
  "etapas": {
   "api": {
    "gravadas": 0,
@@ -17,10 +17,10 @@
    "nao_consultadas": 588
   },
   "recibos": {
-   "alvos": 3223,
+   "alvos": 3181,
    "consultados": 3000,
-   "novos": 37,
-   "atualizados": 93,
+   "novos": 18,
+   "atualizados": 9,
    "erros": 2,
    "periodos": [
     "2026-b4",
@@ -30,10 +30,10 @@
    "mensagem": ""
   },
   "indicadores_tc": {
-   "alvos": 43,
-   "consultados": 43,
-   "com_dados": 43,
-   "novos": 43,
+   "alvos": 0,
+   "consultados": 0,
+   "com_dados": 0,
+   "novos": 0,
    "atualizados": 0,
    "erros": 0,
    "periodos": [
@@ -57,12 +57,12 @@
     "2026-b4": 5199,
     "2026-b5": 4171
    },
-   "gerado_em": "2026-12-13T02:44:25+00:00"
+   "gerado_em": "2026-12-14T02:20:18+00:00"
   }
  },
  "avisos": [
   "API do SIOPE interrompida (6 consultas seguidas falharam (API fora do ar?)): 6 falha(s), 588 consulta(s) não feitas; usados os dados guardados"
  ],
  "status": "aviso",
- "fim": "2026-12-13T02:44:31+00:00"
+ "fim": "2026-12-14T02:20:26+00:00"
 }
