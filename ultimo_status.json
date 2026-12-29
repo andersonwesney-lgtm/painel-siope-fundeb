@@ -1,6 +1,6 @@
 {
- "inicio": "2026-12-28T19:52:08+00:00",
- "data_referencia": "2026-12-28",
+ "inicio": "2026-12-29T16:59:59+00:00",
+ "data_referencia": "2026-12-29",
  "etapas": {
   "api": {
    "gravadas": 594,
@@ -11,10 +11,10 @@
    "nao_consultadas": 0
   },
   "recibos": {
-   "alvos": 2205,
-   "consultados": 2205,
-   "novos": 57,
-   "atualizados": 181,
+   "alvos": 2108,
+   "consultados": 2108,
+   "novos": 77,
+   "atualizados": 154,
    "erros": 2,
    "periodos": [
     "2026-b4",
@@ -24,10 +24,10 @@
    "mensagem": ""
   },
   "indicadores_tc": {
-   "alvos": 111,
-   "consultados": 111,
-   "com_dados": 111,
-   "novos": 111,
+   "alvos": 135,
+   "consultados": 135,
+   "com_dados": 135,
+   "novos": 135,
    "atualizados": 0,
    "erros": 0,
    "periodos": [
@@ -48,13 +48,13 @@
     "2026-b1": 5514,
     "2026-b2": 5477,
     "2026-b3": 5388,
-    "2026-b4": 5279,
-    "2026-b5": 4721
+    "2026-b4": 5285,
+    "2026-b5": 4769
    },
-   "gerado_em": "2026-12-28T21:19:26+00:00"
+   "gerado_em": "2026-12-29T18:34:00+00:00"
   }
  },
  "avisos": [],
  "status": "ok",
- "fim": "2026-12-28T21:19:33+00:00"
+ "fim": "2026-12-29T18:34:05+00:00"
 }
